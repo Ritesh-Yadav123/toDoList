@@ -43,7 +43,7 @@
             removeTask=document.getElementsByClassName("done")
             for(let i=0; i<task.length; i++){
                 removeTask[i].addEventListener('click',function(){
-                    task.slice(i,1);
+                    task.splice(i,1);
                     displayTask();
                 })
             }
