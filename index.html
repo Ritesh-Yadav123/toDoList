@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List</title>
+</head>
+<body>
+    <h1>My ToDo List</h1>
+    <div id="container">
+        <b>Enter the task : </b> <input id="task" type="text"> 
+        <BR>
+        <button id="sBtn" type="submit">CLICK TO SUBMIT THE TASK</button>
+    </div>
+    <div id="taskDisplay">
+    
+    </div>
+    <script>
+        tDis=document.querySelector("#taskDisplay");
+        taskInput=document.querySelector("#task");
+        sBtn=document.querySelector("#sBtn");
+
+        task=[]
+
+        function addTask(){
+            task.push(taskInput.value);
+            displayTask();
+        }
+
+        function displayTask(){
+            allTask=" "
+            task.forEach((x)=>{
+                allTask+=x+ '  <button class="done">Completed</button><br>';
+            })
+            tDis.innerHTML=allTask;
+            afterCompletion();
+        }
+
+        sBtn.addEventListener('click', addTask)
+        
+        
+        function afterCompletion(){
+            removeTask=document.getElementsByClassName("done")
+            for(let i=0; i<task.length; i++){
+                removeTask[i].addEventListener('click',function(){
+                    task.slice(i,1);
+                    displayTask();
+                })
+            }
+        }
+    </script>
+</body>
+</html>
